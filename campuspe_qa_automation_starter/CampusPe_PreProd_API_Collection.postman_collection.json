@@ -1,0 +1,69 @@
+{
+  "info": {
+    "name": "CampusPe Pre-Prod API Testing Collection",
+    "description": "Non-destructive API validation starter collection for https://preprod-5927.campuspe.com/",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://preprod-5927.campuspe.com"
+    },
+    {
+      "key": "authToken",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - Pre-Prod Root Reachability",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/",
+          "host": ["{{baseUrl}}"],
+          "path": [""]
+        }
+      }
+    },
+    {
+      "name": "02 - Unknown Endpoint Error Handling (404/401/403)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/qa-nonexistent-route-check",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "qa-nonexistent-route-check"]
+        }
+      }
+    },
+    {
+      "name": "03 - Authorized Protected Endpoint Template",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/profile",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "profile"]
+        }
+      }
+    }
+  ]
+}
